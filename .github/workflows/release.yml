@@ -1,0 +1,38 @@
+name: Release
+
+# Keeps a release PR open against main with the next version
+# (.claude-plugin/plugin.json) and the CHANGELOG.md entry, built from the
+# conventional commits since the last tag. Merging that PR tags the commit and
+# publishes the GitHub release.
+
+on:
+  push:
+    branches: [main]
+
+permissions: {}
+
+concurrency:
+  group: release-please
+  cancel-in-progress: false
+
+jobs:
+  release-please:
+    name: Release Please
+    runs-on: ubuntu-latest
+    steps:
+      # The release app's token, unlike GITHUB_TOKEN, starts CI on the release
+      # PR.
+      - name: Create release token
+        id: release-token
+        uses: actions/create-github-app-token@v3
+        with:
+          client-id: ${{ vars.RELEASE_APP_CLIENT_ID }}
+          private-key: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
+          permission-contents: write
+          permission-pull-requests: write
+
+      - uses: googleapis/release-please-action@v5
+        with:
+          token: ${{ steps.release-token.outputs.token }}
+          config-file: release-please-config.json
+          manifest-file: .release-please-manifest.json
