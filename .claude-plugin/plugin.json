@@ -1,0 +1,23 @@
+{
+  "name": "domaindash",
+  "displayName": "DomainDash",
+  "version": "0.1.0",
+  "description": "Look after client websites with DomainDash: weekly reviews, outages, monthly client reports and domain checks.",
+  "author": {
+    "name": "DomainDash",
+    "url": "https://domaindash.io"
+  },
+  "homepage": "https://docs.domaindash.io/guide/integrations/connected-apps",
+  "repository": "https://github.com/domaindash/skills",
+  "license": "MIT",
+  "keywords": [
+    "uptime",
+    "ssl",
+    "dns",
+    "domains",
+    "agencies",
+    "client-reports"
+  ],
+  "icon": "./.claude-plugin/icon.png",
+  "privacyPolicyUrl": "https://domaindash.io/privacy"
+}

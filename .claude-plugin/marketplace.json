@@ -1,0 +1,14 @@
+{
+  "name": "domaindash",
+  "owner": {
+    "name": "DomainDash"
+  },
+  "plugins": [
+    {
+      "name": "domaindash",
+      "source": "./",
+      "description": "Look after client websites with DomainDash: weekly reviews, outages, monthly client reports and domain checks."
+    }
+  ],
+  "description": "DomainDash skills for people who look after websites."
+}
