@@ -1,4 +1,4 @@
-<a href="https://domaindash.io"><img src=".github/assets/header.webp" alt="DomainDash. Look after client sites. Just ask." width="100%"></a>
+<a href="https://domaindash.io"><img src=".github/assets/header.webp" alt="DomainDash. Look after client sites. Just ask. Claude explains why acmecorp.com is down and drafts a message to the client." width="100%"></a>
 
 # DomainDash skills
 
