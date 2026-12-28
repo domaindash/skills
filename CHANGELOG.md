@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.0](https://github.com/domaindash/skills/compare/0.1.0...0.2.0) (2026-12-28)
+
+
+### Features
+
+* set up deploy tracking for a project ([#5](https://github.com/domaindash/skills/issues/5)) ([0af1fe9](https://github.com/domaindash/skills/commit/0af1fe9c34be76812efcde7fe2776608a8e52453))
+
 ## 0.1.0 (2026-12-27)
 
 
