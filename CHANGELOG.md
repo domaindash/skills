@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.1](https://github.com/domaindash/skills/compare/0.2.0...0.2.1) (2026-12-28)
+
+
+### Bug Fixes
+
+* keep previews away from the deploy tracking permission ([#7](https://github.com/domaindash/skills/issues/7)) ([cc51918](https://github.com/domaindash/skills/commit/cc51918cbea91f9777c967d683961f26c18e685d))
+
 ## [0.2.0](https://github.com/domaindash/skills/compare/0.1.0...0.2.0) (2026-12-28)
 
 
