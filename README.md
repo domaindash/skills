@@ -24,6 +24,7 @@ Not using Claude Code? See [Install](#install).
 | [Help with an outage](skills/domaindash/references/outage.md) | "example.com is down. Work out why and draft a message to the client." | The likely cause, who can fix it and a message without jargon |
 | [A client report](skills/domaindash/references/client-report.md) | "Write last month's report for example.com." | An email with uptime, response time and incidents, plus a list of what to add before you send it |
 | [A look at a prospect](skills/domaindash/references/domain-review.md) | "Check these ten domains before my pitch tomorrow." | A table of expiry dates and faults, with the findings worth raising |
+| [Deploy tracking](skills/domaindash/references/deploy-tracking.md) | "Set up DomainDash deploy tracking for this project." | A pull request that logs each deployment, so an incident shows what changed before it. Needs a coding assistant such as Claude Code |
 
 ### Client reports you can paste into an email
 
@@ -73,7 +74,7 @@ Members may need approval from an owner or admin first. The [connected apps guid
 
 - **One team.** Your assistant sees the sites, incidents and check history of the team you pick, and none of your other teams.
 - **Your check allowance.** New checks count towards your plan's monthly allowance. Reading results you already have uses none of it.
-- **Changes, if you allow them.** Owners and admins can tick a box to let it add, pause and resume sites. It can't delete a site or add one that costs extra.
+- **Changes, if you allow them.** Owners and admins can tick a box to let it add, pause and resume sites. On a team with deploy tracking, the same box lets it approve GitHub repos. It can't delete a site or add one that costs extra.
 - **Your provider's terms.** Your assistant sends what it reads to its own provider, such as Anthropic or OpenAI. Read our [privacy policy](https://domaindash.io/privacy) for how we handle your data.
 
 This repository contains instructions and no scripts. The skill never asks for a password or key.
