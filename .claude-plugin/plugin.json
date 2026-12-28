@@ -1,7 +1,7 @@
 {
   "name": "domaindash",
   "displayName": "DomainDash",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Look after client websites with DomainDash: weekly reviews, outages, monthly client reports and domain checks.",
   "author": {
     "name": "DomainDash",
