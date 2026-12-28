@@ -1,6 +1,6 @@
 ---
 name: domaindash
-description: Look after client websites with DomainDash, which checks uptime, SSL certificates, DNS and domain registration. Use when someone asks for a weekly or Monday review of their sites, says a site is down or slow, needs to tell a client about an outage, wants a monthly website report for a client, or wants to check a prospect's or a new client's domains. Also use when they ask to add, pause or resume a site in DomainDash.
+description: Look after client websites with DomainDash, which checks uptime, SSL certificates, DNS and domain registration. Use when someone asks for a weekly or Monday review of their sites, says a site is down or slow, needs to tell a client about an outage, wants a monthly website report for a client, or wants to check a prospect's or a new client's domains. Also use when they ask to add, pause or resume a site in DomainDash, or to set up DomainDash deploy tracking for a project.
 license: MIT
 compatibility: Needs the DomainDash connector (https://api.domaindash.io/mcp) and a DomainDash team on a trial, Pro or Business plan.
 ---
@@ -29,6 +29,7 @@ Read the file for the job before you start:
 | Help with a site that is down, slow or broken | [references/outage.md](references/outage.md) |
 | An update to send to a client | [references/client-report.md](references/client-report.md) |
 | A check on domains they don't look after yet | [references/domain-review.md](references/domain-review.md) |
+| Deployments logged from one or more projects | [references/deploy-tracking.md](references/deploy-tracking.md) |
 
 For a quick question about one site, call `get-site` and answer it.
 
@@ -49,4 +50,4 @@ For a quick question about one site, call `get-site` and answer it.
 2. Show the person the summary and wait for a clear yes. Their first request doesn't count as the yes.
 3. Call the tool again with the same domain and the code.
 
-Ask about each site separately. Before you pause a site, say that nobody will hear about it if it goes down, and offer to resume it when they finish.
+Ask about each site separately. Setting up deploy tracking is different: one yes covers the plan you show. Before you pause a site, say that nobody will hear about it if it goes down, and offer to resume it when they finish.
