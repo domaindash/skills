@@ -53,10 +53,10 @@ Give the deploy step an `id` if it has none, and add this straight after it:
 ```
 
 - **Why `always()` is safe.** It logs a failed deploy too. When the deploy was skipped or cancelled, the action sends nothing.
-- **Follow the file's habits.** If it pins third-party actions to a commit, pin this one too, with the release in a comment, such as `# 1.0.0`. Get the commit from the `v1` tag of `domaindash/deploy-action`. Never write one from memory; use `@v1` if you can't look it up.
+- **Pinning.** Some repos refuse any action that isn't pinned to a commit, and that can stop the deploy. Check with `gh api repos/OWNER/REPO/actions/permissions`: look at `sha_pinning_required`, and at `allowed_actions` for a list this action isn't on. If the repo requires pinning, you can't check, or the file pins its third-party actions, pin this one too, with the release in a comment, such as `# 1.0.0`. Get the commit from the `v1` tag of `domaindash/deploy-action`. Never write one from memory. Otherwise use `@v1`.
 - **Permissions.** The job needs `id-token: write`. If the job lists `permissions`, add it there. If only the workflow does, add it there when it has one job; otherwise give the deploy job its own list, with everything the workflow lists plus this. If neither lists any, adding `permissions` takes away every default, so list what each step in the job uses, with at least `contents: read`. When you can't tell what a step uses, such as a script that isn't in the repo, use a separate job as below, so the deploy job stays as it is.
-- **Live site and previews in one job.** Copy the live deploy step's own condition, for example `if: always() && github.event_name != 'pull_request'`. Otherwise a preview is logged as a deploy.
-- **A deploy job that only calls another workflow** has no steps. Add a job after it. It also suits a deploy job whose permissions you can't work out:
+- **Live site and previews in one job.** Use a separate job as below, with the live deploy's own condition, for example `if: always() && github.event_name != 'pull_request'`. Then no preview is logged, and code in a pull request never runs with `id-token: write`.
+- **A deploy job that only calls another workflow** has no steps. Add a job after it. It also suits a job that builds previews, and one whose permissions you can't work out:
 
   ```yaml
   log-deploy:
@@ -73,6 +73,8 @@ Give the deploy step an `id` if it has none, and add this straight after it:
           version: ${{ github.ref_type == 'tag' && github.ref_name || '' }}
           status: ${{ needs.deploy.result }}
   ```
+
+  `needs.deploy.result` covers the whole job. If that job also builds the site, a failed build would be logged as a failed deploy, though the site never changed. Report the deploy step in that case: add `outputs: { outcome: "${{ steps.deploy.outcome }}" }` to the deploy job, use `needs.deploy.outputs.outcome` as the `status`, and add `&& needs.deploy.outputs.outcome != ''` to the condition.
 
 - **Version.** Drop the `version` line only if the workflow never runs on a tag or a release.
 - **Self-hosted runners** need version 2.327.1 or later. An older one fails the whole job before the deploy, so check first.
