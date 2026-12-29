@@ -12,7 +12,7 @@ Not using Claude Code? See [Install](#install).
 
 [Website](https://domaindash.io) · [Guide](https://docs.domaindash.io/guide/integrations/connected-apps) · [Docs](https://docs.domaindash.io) · [Pricing](https://domaindash.io/pricing) · [Contact](https://domaindash.io/contact)
 
-![Claude answers "Give me the Monday review of our sites". It puts a domain that expires in 9 days first, then covers a slow site, last week's outage and a certificate to renew.](.github/assets/weekly-review.png)
+![Claude answers "Give me the Monday review of our sites". It puts a domain that expires in 9 days first, then covers a slow site, last week's outage and a certificate to renew.](.github/assets/weekly-review.webp)
 
 <p align="center"><sub>A real answer in Claude Code, using a demo team's sites.</sub></p>
 
